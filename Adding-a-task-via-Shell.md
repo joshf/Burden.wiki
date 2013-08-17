@@ -1,10 +1,42 @@
-Tasks can be added to SHTask via shell, below is an example using a POST request.
+Tasks can be added to SHTask via shell using a POST request.
+
+## Simple example
 
 ```shell
 #!/bin/sh
 
-id=$[ ( $RANDOM % 400 )  + 1 ]
+burdeninstallation="http://jf.co.uk/Burden"
 
-curl --dump-header headers --data "user=user&password=password" http://yoursite.com/tasks/admin/login.php
-curl -b headers --data "id=$id&content=$1&duedate=$2" http://yoursite.com/tasks/admin/actions/add.php > /dev/null 2>&
+#user details
+username="USER"
+password="PASSWORD"
+
+curl --dump-header headers --data "username=$username&password=$password" $burdeninstallation/login.php
+curl -b headers --data "task=$1&due=$2" $burdeninstallation/actions/add.php > /dev/null 2>&1
+```
+## Advanced example
+
+```shell
+#!/bin/sh
+
+burdeninstallation="http://jf.co.uk/Burden"
+
+#user details
+username="USER"
+password="PASSWORD"
+
+curl --dump-header headers --data "username=$username&password=$password" $burdeninstallation/login.php
+
+#set bold text
+bold=`tput bold`
+normal=`tput sgr0`
+
+echo "${bold}Task:${normal}"
+read task
+echo "\\n${bold}Category:${normal}"
+read category
+echo "\\n${bold}Due:${normal}"
+read due
+
+curl -b headers --data "task=$task&category=$category&due=$due" $burdeninstallation/actions/add.php > /dev/null 2>&1
 ```
